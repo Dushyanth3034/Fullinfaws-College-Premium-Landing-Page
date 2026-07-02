@@ -146,8 +146,8 @@ const Hero = () => {
         <motion.div className="hero-orbit right-[7%] top-[8%] hidden h-[26rem] w-[26rem] lg:block [animation-direction:reverse]" style={{ x: orbitReverseX, y: orbitReverseY }} />
         <motion.div className="hero-glow absolute -left-16 top-12 h-56 w-56 rounded-full bg-[#123d6b]/20 blur-3xl" style={{ x: parallaxSoftX, y: yGlow }} />
         <motion.div className="hero-glow absolute right-[-4rem] top-[22%] h-64 w-64 rounded-full bg-[#d9a441]/18 blur-3xl" style={{ x: glowRightX, y: glowRightY }} />
-        <motion.div className="absolute bottom-[8%] left-[12%] h-40 w-40 rounded-full border border-white/50 bg-white/12 backdrop-blur-md" style={{ x: circleLeftX, y: circleLeftY }} />
-        <motion.div className="absolute bottom-[12%] right-[10%] h-24 w-24 rounded-full border border-white/40 bg-white/18 backdrop-blur-sm" style={{ x: circleRightX, y: circleRightY }} />
+        <motion.div className="hidden md:block absolute bottom-[8%] left-[12%] h-40 w-40 rounded-full border border-white/50 bg-white/12 backdrop-blur-md" style={{ x: circleLeftX, y: circleLeftY }} />
+        <motion.div className="hidden md:block absolute bottom-[12%] right-[10%] h-24 w-24 rounded-full border border-white/40 bg-white/18 backdrop-blur-sm" style={{ x: circleRightX, y: circleRightY }} />
 
         <svg className="pointer-events-none absolute inset-x-0 bottom-0 h-[18rem] w-full opacity-40" viewBox="0 0 1440 320" fill="none" preserveAspectRatio="none">
           <path
@@ -221,9 +221,9 @@ const Hero = () => {
               hidden: {},
               visible: { transition: { staggerChildren: 0.06, delayChildren: 0.12 } }
             }}
-            className="mt-4 max-w-4xl"
+            className="mt-5 md:mt-4 max-w-4xl"
           >
-            <h1 className="font-playfair text-[clamp(2.2rem,5vw,4.4rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#162033]">
+            <h1 className="font-playfair text-[clamp(1.7rem,6vw,3.6rem)] md:text-[clamp(2.2rem,5vw,4.4rem)] font-bold leading-[1.08] md:leading-[1.04] tracking-[-0.03em] text-[#162033]">
               {headingWords.map((word, index) => (
                 <motion.span
                   key={`${word}-${index}`}
@@ -250,7 +250,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ delay: 0.44, duration: 0.65 }}
-            className="mt-4 max-w-xl text-sm leading-7 text-[#5f697c] sm:text-base"
+            className="mt-5 md:mt-4 max-w-xl text-sm leading-7 text-[#5f697c] sm:text-base"
           >
             Welcome to <span className="font-bold text-[#162033]">Fullinfaws College</span>, where academic rigor,
             modern infrastructure, and a values-first environment shape confident, future-ready graduates.
@@ -260,7 +260,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.56, duration: 0.65 }}
-            className="mt-6 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row"
+            className="mt-8 md:mt-6 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row"
           >
             <motion.a
               href={collegeInfo.admissionsUrl}
@@ -269,19 +269,19 @@ const Hero = () => {
               onMouseMove={handleButtonMove}
               whileHover={{ y: -3, scale: 1.012 }}
               whileTap={{ scale: 0.99 }}
-              className="ripple-button magnetic-button group inline-flex items-center justify-center gap-3 rounded-2xl bg-[#123d6b] px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-[0_20px_35px_rgba(18,61,107,0.18)]"
+              className="ripple-button magnetic-button group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-2xl bg-[#123d6b] px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-[0_20px_35px_rgba(18,61,107,0.18)]"
             >
               <span className="relative z-10">Apply Online</span>
               <ArrowRight size={15} className="relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
             </motion.a>
 
-            <motion.div whileHover={{ y: -3, scale: 1.012 }} whileTap={{ scale: 0.99 }}>
+            <motion.div className="w-full sm:w-auto" whileHover={{ y: -3, scale: 1.012 }} whileTap={{ scale: 0.99 }}>
               <Link
                 to="courses"
                 smooth
                 duration={600}
                 onMouseMove={handleButtonMove}
-                className="ripple-button magnetic-button glass-premium group inline-flex cursor-pointer items-center justify-center gap-3 rounded-2xl px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#123d6b]"
+                className="ripple-button magnetic-button glass-premium group inline-flex w-full items-center justify-center gap-3 rounded-2xl px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#123d6b]"
               >
                 <span className="relative z-10">Explore Courses</span>
                 <ArrowRight size={15} className="relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
@@ -293,7 +293,7 @@ const Hero = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.68, duration: 0.6 }}
-            className="mt-6 flex flex-wrap justify-center gap-2.5 lg:justify-start"
+            className="mt-8 md:mt-6 flex flex-wrap justify-center gap-2.5 lg:justify-start"
           >
             {collegeInfo.affiliations.slice(0, 3).map((aff, i) => (
               <motion.span
@@ -311,13 +311,13 @@ const Hero = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.76, duration: 0.6 }}
-            className="mt-6 grid w-full max-w-2xl gap-2.5 sm:grid-cols-3"
+            className="mt-8 md:mt-6 grid w-full max-w-2xl gap-3 sm:gap-2.5 sm:grid-cols-3"
           >
             {heroNotes.map(({ icon: Icon, label }, index) => (
               <motion.div
                 key={label}
-                animate={{ y: [0, -4, 0] }}
-                transition={{ repeat: Infinity, duration: 7 + index, ease: 'easeInOut', delay: index * 0.25 }}
+                animate={{ y: [0, -2, 0] }}
+                transition={{ repeat: Infinity, duration: 8 + index, ease: 'easeInOut', delay: index * 0.25 }}
                 className="glass-premium premium-card floating-glass-card rounded-xl px-3.5 py-3 text-left border border-white/40"
               >
                 <Icon size={16} className="text-[#123d6b]" />
@@ -327,8 +327,10 @@ const Hero = () => {
           </motion.div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[32rem] lg:max-w-none">
-<div className="relative w-full min-h-[620px] overflow-visible mx-auto">            <motion.div
+        {/* Desktop Collage */}
+        <div className="hidden md:block relative mx-auto w-full max-w-[32rem] lg:max-w-none">
+          <div className="relative w-full min-h-[620px] overflow-visible mx-auto">
+            <motion.div
               style={{ x: glowCardX, y: glowCardY }}
               className="absolute inset-x-[16%] top-6 z-0 h-[68%] rounded-[2.2rem] bg-[radial-gradient(circle_at_center,rgba(217,164,65,0.25),rgba(18,61,107,0.06),transparent_72%)] blur-3xl"
             />
@@ -407,6 +409,21 @@ const Hero = () => {
             />
           </div>
         </div>
+
+        {/* Mobile Collage */}
+        <div className="block md:hidden w-full mt-10 px-2">
+          <div className="grid grid-cols-3 gap-3.5 items-center w-full max-w-md mx-auto">
+            <div className="glass-premium rounded-2xl p-1 shadow-md bg-white border border-white/50 aspect-[3/4] overflow-hidden">
+              <img src={heroImages[0]} alt="Campus" className="h-full w-full object-cover rounded-xl" />
+            </div>
+            <div className="glass-premium rounded-2xl p-1 shadow-lg bg-white border border-white/50 aspect-[3/4.6] overflow-hidden">
+              <img src={heroImages[1]} alt="Academics" className="h-full w-full object-cover rounded-xl" />
+            </div>
+            <div className="glass-premium rounded-2xl p-1 shadow-md bg-white border border-white/50 aspect-[3/4] overflow-hidden">
+              <img src={heroImages[2]} alt="Learning" className="h-full w-full object-cover rounded-xl" />
+            </div>
+          </div>
+        </div>
       </div>
 
       <motion.div
@@ -420,7 +437,8 @@ const Hero = () => {
           <motion.div
             animate={{ y: [0, 6, 0] }}
             transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
-className="glass-premium floating-badge absolute right-[-10%] bottom-[20%] z-20 w-[36%] rounded-[1rem] sm:rounded-[1.4rem] px-3.5 py-2.5 text-left shadow-[0_15px_30px_rgba(11,39,66,0.08)]"          />
+            className="h-1.5 w-1 rounded-full bg-[#123d6b]"
+          />
         </div>
       </motion.div>
     </section>
